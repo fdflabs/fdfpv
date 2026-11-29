@@ -64,9 +64,9 @@
          root now carries touch-action: manipulation, which stops the
          double-tap and keeps the pinch. -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Paraguayan Drone Combat Simulator: free drone combat in your browser</title>
+    <title>Paraguayan Drone Combat Simulator: browser drone combat, closed beta</title>
     <meta name="author" content="fdflabs.com" />
-    <meta name="description" content="A realistic drone combat simulator set in Paraguay. Defend the Itaipu dam and fly the Interior's missions. Free in your browser, solo or with friends." />
+    <meta name="description" content="A drone combat simulator set in a fictional 2030 Paraguay. Defend the Itaipu dam and fly the Interior's missions, solo or as a squad. Closed beta, by invite." />
     <!--
       A link to this page posted anywhere renders a 1200 by 630 card, and
       og.png is a frame of the real shell rather than a drawing of one, so it
@@ -91,16 +91,16 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="es_PY" />
     <meta property="og:url" content="https://paraguayandronecombatsimulator.com/" />
-    <meta property="og:title" content="Paraguayan Drone Combat Simulator: free drone combat in your browser" />
-    <meta property="og:description" content="A realistic drone combat simulator set in Paraguay, on real flight controller firmware. Defend the Itaipu dam and fly the Interior's missions. Free in your browser, solo or with friends." />
+    <meta property="og:title" content="Paraguayan Drone Combat Simulator: browser drone combat, closed beta" />
+    <meta property="og:description" content="A realistic drone combat simulator set in a fictional 2030 Paraguay, on real flight controller firmware. Defend the Itaipu dam and fly the Interior's missions. Closed beta in your browser, by invite." />
     <meta property="og:image" content="https://paraguayandronecombatsimulator.com/og.png?h=3ad40327" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The Paraguayan Drone Combat Simulator name in brushed metal with Paraguay's flag, over a combat drone banking away from three explosions on the Itaipu dam at sunset, rendered by the game." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Paraguayan Drone Combat Simulator: free drone combat in your browser" />
-    <meta name="twitter:description" content="A realistic drone combat simulator set in Paraguay, on real flight controller firmware. Defend the Itaipu dam and fly the Interior's missions. Free in your browser, solo or with friends." />
+    <meta name="twitter:title" content="Paraguayan Drone Combat Simulator: browser drone combat, closed beta" />
+    <meta name="twitter:description" content="A realistic drone combat simulator set in a fictional 2030 Paraguay, on real flight controller firmware. Defend the Itaipu dam and fly the Interior's missions. Closed beta in your browser, by invite." />
     <meta name="twitter:image" content="https://paraguayandronecombatsimulator.com/og.png?h=3ad40327" />
     <meta name="twitter:image:alt" content="The Paraguayan Drone Combat Simulator name in brushed metal with Paraguay's flag, over a combat drone banking away from three explosions on the Itaipu dam at sunset, rendered by the game." />
 
@@ -3029,6 +3029,18 @@
       }
       #pdcs-loader { --pdcs-gutter: 34px; }
       #pdcs-loader, #pdcs-loader * { box-sizing: border-box; }
+      /* What a reader without JavaScript gets instead of the game: the
+         loader covers the page and never leaves without a script, so this
+         sits above it. Search and answer crawlers that do not run scripts
+         read this and the head, nothing else. */
+      .noscript {
+        position: fixed; inset: 0; z-index: 1000000; overflow: auto;
+        padding: 48px 24px; background-color: var(--pdcs-bg); color: var(--pdcs-text);
+        font: 16px/1.6 system-ui, sans-serif;
+      }
+      .noscript > * { max-width: 640px; margin-left: auto; margin-right: auto; }
+      .noscript h1 { color: var(--pdcs-bright); font-size: 28px; line-height: 1.2; }
+      .noscript a { color: var(--pdcs-blue-strong); }
       .pdcs-loader {
         position: fixed;
         inset: 0;
@@ -4561,6 +4573,14 @@
     </script>
   </head>
   <body>
+    <noscript>
+      <section class="noscript" aria-labelledby="noscript-name">
+        <h1 id="noscript-name">Paraguayan Drone Combat Simulator</h1>
+        <p>A drone combat simulator that runs in the browser, set in a fictional 2030 Paraguay whose aggressor is never named. Pilots fly real flight controller firmware compiled to WebAssembly, with physics at a thousand steps a second, alone or as a squad. The Defend the Paraná campaign holds the Itaipu dam against attack drones, and The Interior is five co-op survey missions.</p>
+        <p>The game is a closed beta: seats are by invite, and a Google account is needed to sign in. <a href="landing.html">Join the beta waitlist</a>.</p>
+        <p>It needs JavaScript and WebGL. Made by <a href="https://fdflabs.com">FDF Labs</a>; the code is free software under the GPLv3, at <a href="https://github.com/fdflabs/fdfpv">github.com/fdflabs/fdfpv</a>.</p>
+      </section>
+    </noscript>
     <canvas id="view"></canvas>
     <div id="ui"></div>
     <!-- The PDCS bootloader, the owner's markup of 3 October. Every row is

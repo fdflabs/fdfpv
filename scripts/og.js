@@ -28,8 +28,8 @@
  *
  * THE CACHE. WhatsApp, Telegram and the rest keep a link's card for days
  * against its image URL, so index.html asks for og.png?h= the first 8 hex
- * of its SHA 256, and this script writes that into index.html whenever it
- * writes the card here. scripts/og-check.js holds the two together. Not
+ * of its SHA 256, and this script writes that into index.html (and
+ * landing.html, which shows the same card) whenever it writes the card here. scripts/og-check.js holds the two together. Not
  * ?v=, which is the deploy's version stamp (scripts/stamp-version.js), and
  * scripts/version-check.js reads any ?v= in the checkout as a page that
  * was stamped and committed.
@@ -129,15 +129,18 @@ img.quantize(colors=256, method=Image.Quantize.LIBIMAGEQUANT,
  * stamped only when the card written is this repository's own. */
 async function stampPage(card) {
   const v = createHash('sha256').update(await readFile(card)).digest('hex').slice(0, 8);
-  const page = join(root, 'index.html');
-  const html = await readFile(page, 'utf8');
-  const urls = /\/og\.png(\?h=[0-9a-f]+)?"/g;
-  const n = html.match(urls)?.length ?? 0;
-  if (n !== 2) {
-    throw new Error(`index.html names og.png ${n} times, expected og:image and twitter:image`);
+  /* landing.html, the waitlist, shows the same card. */
+  for (const name of ['index.html', 'landing.html']) {
+    const page = join(root, name);
+    const html = await readFile(page, 'utf8');
+    const urls = /\/og\.png(\?h=[0-9a-f]+)?"/g;
+    const n = html.match(urls)?.length ?? 0;
+    if (n !== 2) {
+      throw new Error(`${name} names og.png ${n} times, expected og:image and twitter:image`);
+    }
+    await writeFile(page, html.replace(urls, `/og.png?h=${v}"`));
+    console.log(`${name} -> og.png?h=${v}`);
   }
-  await writeFile(page, html.replace(urls, `/og.png?h=${v}"`));
-  console.log(`index.html -> og.png?h=${v}`);
 }
 
 const args = process.argv.slice(2);
