@@ -1,0 +1,34 @@
+# Paraguayan Drone Combat Simulator
+
+> A drone combat simulator that runs in the browser, set in a fictional 2030 Paraguay whose aggressor is never named. It is a closed beta: seats are by invite, and a Google account is needed to sign in.
+
+- Pilots fly real flight controller firmware compiled to WebAssembly, with physics at a thousand steps a second, alone or as a squad.
+- Two campaigns: Defend the Paraná, and The Interior, five co-op survey missions.
+- Seats open in waves. Ask for one on the waitlist with a Google account; that address is the invite when its wave is called.
+- It needs JavaScript and WebGL.
+- Made by FDF Labs (https://fdflabs.com). The code is free software under the GPLv3.
+
+## Pages
+
+- [Home](https://paraguayandronecombatsimulator.com/): the simulator.
+- [Closed beta waitlist](https://paraguayandronecombatsimulator.com/landing.html): ask for a seat, or sign in with an invite.
+- [Privacy](https://paraguayandronecombatsimulator.com/privacy.html): what is stored, where, and how to have it removed.
+- [Terms](https://paraguayandronecombatsimulator.com/terms.html): fair use of the shared servers, public names, no warranty.
+- [Source code](https://github.com/fdflabs/fdfpv)
+
+<!--
+This file is part of the Paraguayan Drone Combat Simulator.
+
+The Paraguayan Drone Combat Simulator is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.
+
+The Paraguayan Drone Combat Simulator is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY, without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with the Paraguayan Drone Combat Simulator. If not, see <https://www.gnu.org/licenses/>.
+-->
