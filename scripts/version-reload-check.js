@@ -245,6 +245,19 @@ try {
    * takes 3 s, the deploy lands and a focus asks again inside that window;
    * the deploy must be seen well before any poll. */
   console.log('3. a focus while an answer is still on its way');
+  /* The world's draw is skipped from here: the version check is a fetch
+   * and its awaits, and each await waits its turn behind the frame on the
+   * main thread. Profiled on GitHub's 4 vCPU runners (diag runs
+   * 46300216676, 46301954167): after this Reload every title frame of the
+   * world, software rasterised, held the main thread 4 to 20 s, mostly
+   * blocked in bufferData/bufferSubData and shader compiles waiting on
+   * the GPU process, still 4 to 9 s a frame after the loading screen
+   * closed. The four turns this stage's two answers take then ran 22 to
+   * 35 s, past the 20 s. Locally a frame is about 1 s and it passed. The
+   * loop, the focus listener and the bar run as they do with the draw
+   * (the harness hook pause-menus-check uses for the same reason); the
+   * 20 s still separates the ask that follows from the poll 3 min out. */
+  await page.evaluate('window.__drawOff(true)');
   stamped.slowMs = 3000;
   await page.evaluate('window.dispatchEvent(new Event("focus")); true');
   await page.sleep(500);
