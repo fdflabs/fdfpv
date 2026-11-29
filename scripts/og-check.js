@@ -4,7 +4,9 @@
  *
  * WhatsApp, Telegram, Facebook, X and the rest read index.html's social
  * tags without running a line of the shell, and keep what they read for
- * days. So every tag a preview is built from must be there, absolute and on
+ * days. landing.html, where index.html sends a visitor with no account,
+ * carries the same card under its own URL, and the game's JSON-LD, which
+ * must parse. So every tag a preview is built from must be there, absolute and on
  * the game's own domain; the copy must fit where it is shown (a search
  * result cuts a description at about 160 characters, a card about 200) and
  * hold no dash (CLAUDE.md); the image tags must state og.png's real size
@@ -97,8 +99,31 @@ function pngSize(buf) {
   return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
 }
 
-function judge(html, png) {
+/* Every JSON-LD block in the head, parsed: a block that does not parse is
+ * dropped whole by a search engine, without a word to anyone. */
+function jsonLd(html, errors) {
+  const head = html.slice(0, html.indexOf('</head>'));
+  const out = [];
+  for (const m of head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      out.push(JSON.parse(m[1]));
+    } catch (e) {
+      errors.push(`a JSON-LD block does not parse: ${e.message}`);
+    }
+  }
+  return out;
+}
+
+function judge(html, png, url = ORIGIN) {
   const { tags, errors } = headTags(html);
+  for (const ld of jsonLd(html, errors)) {
+    if (ld['@context'] !== 'https://schema.org' || !ld['@type'] || !ld.name) {
+      errors.push('a JSON-LD block has no schema.org @context, @type or name');
+    }
+    if (DASH.test(JSON.stringify(ld))) {
+      errors.push('a JSON-LD block holds a dash');
+    }
+  }
   const need = (k) => {
     const v = tags.get(k);
     if (v == null || v === '') {
@@ -118,8 +143,8 @@ function judge(html, png) {
   }
 
   for (const k of ['canonical', 'og:url']) {
-    if (need(k) !== ORIGIN) {
-      errors.push(`${k} is ${tags.get(k)}, not ${ORIGIN}`);
+    if (need(k) !== url) {
+      errors.push(`${k} is ${tags.get(k)}, not ${url}`);
     }
   }
   need('og:type');
@@ -134,13 +159,13 @@ function judge(html, png) {
   if (need('twitter:image') !== image) {
     errors.push('twitter:image is not og:image');
   }
-  const url = image.match(/^(.*\/)og\.png\?h=([0-9a-f]{8})$/);
-  if (!url || url[1] !== ORIGIN) {
+  const card = image.match(/^(.*\/)og\.png\?h=([0-9a-f]{8})$/);
+  if (!card || card[1] !== ORIGIN) {
     errors.push(`og:image is ${image}, not ${ORIGIN}og.png?h= and 8 hex`);
   } else {
     const v = createHash('sha256').update(png).digest('hex').slice(0, 8);
-    if (url[2] !== v) {
-      errors.push(`og:image asks for ?h=${url[2]} but og.png hashes to ${v}: run npm run gen:og, or stamp ?h=${v}`);
+    if (card[2] !== v) {
+      errors.push(`og:image asks for ?h=${card[2]} but og.png hashes to ${v}: run npm run gen:og, or stamp ?h=${v}`);
     }
   }
 
@@ -179,6 +204,15 @@ const FIXTURES = [
   ['no og:image:alt', (h) => h.replace(/\s*<meta property="og:image:alt"[^>]*>/, '')],
   ['og:url twice', (h) => h.replace(/(<meta property="og:url"[^>]*>)/, '$1$1')],
 ];
+/* landing.html, the waitlist, is a page of its own with index.html's card. */
+const LANDING = `${ORIGIN}landing.html`;
+const landing = await readFile(join(root, 'landing.html'), 'utf8');
+const LANDING_FIXTURES = [
+  ['a JSON-LD block that does not parse', (h) => h.replace(/("@type": "VideoGame",)/, '$1,')],
+  ['JSON-LD with no name', (h) => h.replace(/"name": "Paraguayan Drone Combat Simulator",/, '')],
+  ["the home page's canonical on the landing", (h) => h.replace(/(rel="canonical" href=")[^"]+/, `$1${ORIGIN}`)],
+  ['a stale ?h= on the landing', (h) => h.replace(/(name="twitter:image" content="[^"]*\?h=)[0-9a-f]{8}/, '$1deadbeef')],
+];
 
 let failed = 0;
 for (const [what, breakIt] of FIXTURES) {
@@ -193,15 +227,32 @@ for (const [what, breakIt] of FIXTURES) {
     failed += 1;
   }
 }
+for (const [what, breakIt] of LANDING_FIXTURES) {
+  const broken = breakIt(landing);
+  if (broken === landing) {
+    console.log(`FIXTURE did not apply: ${what}`);
+    failed += 1;
+    continue;
+  }
+  if (judge(broken, png, LANDING).errors.length === 0) {
+    console.log(`FIXTURE passed but should fail: ${what}`);
+    failed += 1;
+  }
+}
 
 const { tags, errors } = judge(html, png);
 for (const e of errors) {
   console.log(`FAIL ${e}`);
 }
 failed += errors.length;
+const landingJudged = judge(landing, png, LANDING);
+for (const e of landingJudged.errors) {
+  console.log(`FAIL landing.html: ${e}`);
+}
+failed += landingJudged.errors.length;
 
 if (failed) {
   console.log(`og-check: ${failed} failure(s)`);
   process.exit(1);
 }
-console.log(`og-check: ${tags.size} head tags, og.png ${png.length} bytes at ${W} by ${H}, ?h= matches, ${FIXTURES.length} fixtures fail as they should`);
+console.log(`og-check: ${tags.size} head tags on index.html, ${landingJudged.tags.size} on landing.html, og.png ${png.length} bytes at ${W} by ${H}, ?h= matches, ${FIXTURES.length + LANDING_FIXTURES.length} fixtures fail as they should`);
