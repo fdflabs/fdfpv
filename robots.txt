@@ -1,0 +1,53 @@
+# robots.txt: every crawler may read the site except the owner's admin page.
+# The search and answer engines' crawlers are named so each reads as allowed on
+# purpose; a named group replaces the * group, so each repeats the /admin line,
+# ahead of Allow for the parsers that take the first matching rule.
+#
+# This file is part of the Paraguayan Drone Combat Simulator.
+#
+# The Paraguayan Drone Combat Simulator is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or (at
+# your option) any later version.
+#
+# The Paraguayan Drone Combat Simulator is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY, without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with the Paraguayan Drone Combat Simulator. If not, see <https://www.gnu.org/licenses/>.
+
+User-agent: *
+Disallow: /admin
+Allow: /
+
+User-agent: OAI-SearchBot
+Disallow: /admin
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /admin
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /admin
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /admin
+Allow: /
+
+User-agent: Claude-SearchBot
+Disallow: /admin
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /admin
+Allow: /
+
+User-agent: Bingbot
+Disallow: /admin
+Allow: /
+
+Sitemap: https://paraguayandronecombatsimulator.com/sitemap.xml
