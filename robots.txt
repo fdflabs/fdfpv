@@ -1,7 +1,8 @@
-# robots.txt: every crawler may read the site except the owner's admin page.
+# robots.txt: every crawler may read the whole site.
 # The search and answer engines' crawlers are named so each reads as allowed on
-# purpose; a named group replaces the * group, so each repeats the /admin line,
-# ahead of Allow for the parsers that take the first matching rule.
+# purpose. /admin is deliberately not disallowed: it carries a noindex meta tag,
+# and a crawler barred from fetching the page never reads that tag, so a search
+# engine could still list the bare URL; fetching it is what keeps it unlisted.
 #
 # This file is part of the Paraguayan Drone Combat Simulator.
 #
@@ -19,35 +20,27 @@
 # along with the Paraguayan Drone Combat Simulator. If not, see <https://www.gnu.org/licenses/>.
 
 User-agent: *
-Disallow: /admin
 Allow: /
 
 User-agent: OAI-SearchBot
-Disallow: /admin
 Allow: /
 
 User-agent: ChatGPT-User
-Disallow: /admin
 Allow: /
 
 User-agent: PerplexityBot
-Disallow: /admin
 Allow: /
 
 User-agent: ClaudeBot
-Disallow: /admin
 Allow: /
 
 User-agent: Claude-SearchBot
-Disallow: /admin
 Allow: /
 
 User-agent: Google-Extended
-Disallow: /admin
 Allow: /
 
 User-agent: Bingbot
-Disallow: /admin
 Allow: /
 
 Sitemap: https://paraguayandronecombatsimulator.com/sitemap.xml
