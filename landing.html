@@ -32,6 +32,7 @@
          game's facts as JSON-LD. The card is index.html's: scripts/og.js
          stamps ?h= into both, and scripts/og-check.js holds them to it. -->
     <link rel="canonical" href="https://paraguayandronecombatsimulator.com/landing.html" />
+    <link rel="alternate" type="text/markdown" href="/landing.md" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Paraguayan Drone Combat Simulator" />
     <meta property="og:locale" content="en_US" />
@@ -49,10 +50,13 @@
     <meta name="twitter:description" content="The all-encompassing drone combat simulation, in your browser, flying real flight controller firmware. The beta is by invite: ask for a place." />
     <meta name="twitter:image" content="https://paraguayandronecombatsimulator.com/og.png?h=3ad40327" />
     <meta name="twitter:image:alt" content="The Paraguayan Drone Combat Simulator name in brushed metal with Paraguay's flag, over a combat drone banking away from three explosions on the Itaipu dam at sunset, rendered by the game." />
+    <!-- The deploy rewrites dateModified from this file's last commit
+         (scripts/site-dates.js). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "VideoGame",
+        "@id": "https://paraguayandronecombatsimulator.com/#game",
         "name": "Paraguayan Drone Combat Simulator",
         "alternateName": "PDCS",
         "url": "https://paraguayandronecombatsimulator.com/",

@@ -35,7 +35,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # The whole history, so scripts/site-dates.js can date each page by
+      # its own last commit. Commits only: no file contents beyond the tip.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - name: Stage the site
         run: |
           scripts/stage-site.sh /tmp/site
@@ -47,6 +52,14 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # Before the CSP: it hashes the JSON-LD this rewrites.
+      - name: Date the sitemap pages
+        run: node scripts/site-dates.js /tmp/site
+      # Each sitemap page as Markdown (index.md, landing.md, ...), made from
+      # the staged page, which links it as rel=alternate. Source .md files
+      # are not served (stage-site.sh), so these are the only ones.
+      - name: Write the Markdown twins
+        run: node scripts/md-twins.js /tmp/site
       - name: Stamp the version
         run: node scripts/stamp-version.js /tmp/site "${GITHUB_SHA::12}"
       # After the stamp: the policy allows the stamped import map by its hash.
@@ -58,3 +71,8 @@ jobs:
           path: /tmp/site
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Once the origin serves this deploy, tell IndexNow the sitemap's
+      # pages may have changed (scripts/indexnow.js). Its key file is the
+      # 32-hex .txt at the root, public by design.
+      - name: Tell IndexNow
+        run: node scripts/indexnow.js https://paraguayandronecombatsimulator.com "${GITHUB_SHA::12}"
