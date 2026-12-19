@@ -104,6 +104,7 @@
     "gen:icons": "node scripts/icons.js sakura .",
     "gen:og": "node scripts/og.js .",
     "og:check": "node scripts/og-check.js",
+    "discovery:selftest": "node scripts/discovery-selftest.js",
     "gen:drone": "node scripts/drone-wireframe.js",
     "gen:gatecards": "node scripts/gatecards.js",
     "gen:hangarcard": "node scripts/hangarcard.js",

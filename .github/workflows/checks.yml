@@ -487,6 +487,9 @@ jobs:
       # The link preview a crawler reads: index.html's social tags, their
       # copy, and og.png's size and hash (scripts/og-check.js).
       - run: npm run og:check
+      # What search and answer engines read besides the game: the sitemap's
+      # dates, each page's JSON-LD (scripts/discovery-selftest.js).
+      - run: npm run discovery:selftest
       - run: npm run dump:selftest
       # The flight controller bench, src/ui/fc.js: rows, closures, DOM strips
       # and the horizon, over a pinned module dump (scripts/fc-bench-selftest.js).

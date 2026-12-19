@@ -103,6 +103,31 @@
     <meta name="twitter:description" content="A realistic drone combat simulator set in a fictional 2030 Paraguay, on real flight controller firmware. Defend the Itaipu dam and fly the Interior's missions. Closed beta in your browser, by invite." />
     <meta name="twitter:image" content="https://paraguayandronecombatsimulator.com/og.png?h=3ad40327" />
     <meta name="twitter:image:alt" content="The Paraguayan Drone Combat Simulator name in brushed metal with Paraguay's flag, over a combat drone banking away from three explosions on the Itaipu dam at sunset, rendered by the game." />
+    <!-- The game for search and answer engines, in the no-script answer's
+         own words (the <noscript> at the top of <body>), with the same @id
+         as landing.html's copy so both describe one game. The deploy
+         rewrites dateModified from this file's last commit
+         (scripts/site-dates.js). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "@id": "https://paraguayandronecombatsimulator.com/#game",
+        "name": "Paraguayan Drone Combat Simulator",
+        "alternateName": "PDCS",
+        "url": "https://paraguayandronecombatsimulator.com/",
+        "description": "A drone combat simulator that runs in the browser, set in a fictional 2030 Paraguay whose aggressor is never named. The game is a closed beta: seats are by invite, and a Google account is needed to sign in.",
+        "inLanguage": ["en", "es"],
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any, in a browser with WebGL",
+        "playMode": ["SinglePlayer", "CoOp"],
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "sameAs": ["https://github.com/fdflabs/fdfpv"],
+        "publisher": { "@type": "Organization", "name": "FDF Labs", "url": "https://fdflabs.com" },
+        "dateModified": "2026-12-19"
+      }
+    </script>
 
     <!--
       The mark is four propellers, an X frame and the stack in the middle, one

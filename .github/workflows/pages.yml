@@ -35,7 +35,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # The whole history, so scripts/site-dates.js can date each page by
+      # its own last commit. Commits only: no file contents beyond the tip.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - name: Stage the site
         run: |
           scripts/stage-site.sh /tmp/site
@@ -47,6 +52,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # Before the CSP: it hashes the JSON-LD this rewrites.
+      - name: Date the sitemap pages
+        run: node scripts/site-dates.js /tmp/site
       - name: Stamp the version
         run: node scripts/stamp-version.js /tmp/site "${GITHUB_SHA::12}"
       # After the stamp: the policy allows the stamped import map by its hash.
