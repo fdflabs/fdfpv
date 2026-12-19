@@ -16,6 +16,15 @@
 - [Terms](https://paraguayandronecombatsimulator.com/terms.html): fair use of the shared servers, public names, no warranty.
 - [Source code](https://github.com/fdflabs/fdfpv)
 
+## Markdown
+
+Each page's text as Markdown, made from the page on every deploy.
+
+- [Home](https://paraguayandronecombatsimulator.com/index.md): the no-script answer, what the simulator is.
+- [Closed beta waitlist](https://paraguayandronecombatsimulator.com/landing.md): how seats are given.
+- [Privacy](https://paraguayandronecombatsimulator.com/privacy.md): the privacy page, English and Spanish.
+- [Terms](https://paraguayandronecombatsimulator.com/terms.md): the terms, English and Spanish.
+
 <!--
 This file is part of the Paraguayan Drone Combat Simulator.
 

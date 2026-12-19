@@ -55,6 +55,11 @@ jobs:
       # Before the CSP: it hashes the JSON-LD this rewrites.
       - name: Date the sitemap pages
         run: node scripts/site-dates.js /tmp/site
+      # Each sitemap page as Markdown (index.md, landing.md, ...), made from
+      # the staged page, which links it as rel=alternate. Source .md files
+      # are not served (stage-site.sh), so these are the only ones.
+      - name: Write the Markdown twins
+        run: node scripts/md-twins.js /tmp/site
       - name: Stamp the version
         run: node scripts/stamp-version.js /tmp/site "${GITHUB_SHA::12}"
       # After the stamp: the policy allows the stamped import map by its hash.

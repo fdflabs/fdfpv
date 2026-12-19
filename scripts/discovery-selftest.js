@@ -31,6 +31,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sitemapPages, shownDate, stampDates, withDateModified } from './site-dates.js';
+import { twinName, writeTwins } from './md-twins.js';
 
 const root = resolve(fileURLToPath(import.meta.url), '../..');
 const COMMIT_DATE = '2001-02-03';
@@ -65,6 +66,8 @@ const pages = sitemapPages(sitemap);
 check('the sitemap names the four pages', pages.map((p) => p.file).join(' ') === 'index.html landing.html privacy.html terms.html',
   pages.map((p) => p.file).join(' '));
 
+const llms = readFileSync(join(root, 'llms.txt'), 'utf8');
+const twins = new Map();
 const site = mkdtempSync(join(tmpdir(), 'discovery-'));
 try {
   copyFileSync(join(root, 'sitemap.xml'), join(site, 'sitemap.xml'));
@@ -72,6 +75,7 @@ try {
     copyFileSync(join(root, file), join(site, file));
   }
   stampDates(site, () => COMMIT_DATE);
+  writeTwins(site);
   const staged = readFileSync(join(site, 'sitemap.xml'), 'utf8');
   for (const { url, file } of pages) {
     const source = readFileSync(join(root, file), 'utf8');
@@ -83,6 +87,14 @@ try {
     check(`${file}: its JSON-LD parses`, !throws(() => { blocks = jsonLd(html); }) && blocks.length === 1, `${blocks.length} blocks`);
     check(`${file}: JSON-LD dateModified is the sitemap's lastmod`, blocks[0] && blocks[0].dateModified === want,
       blocks[0] && blocks[0].dateModified);
+    const name = twinName(file);
+    const md = readFileSync(join(site, name), 'utf8');
+    twins.set(name, md);
+    const title = /<title>([^<]*)<\/title>/.exec(source)[1];
+    check(`${file}: links its Markdown twin`, source.includes(`<link rel="alternate" type="text/markdown" href="/${name}" />`));
+    check(`${name}: opens with the page's title and URL`, md.startsWith(`# ${title}\n\nSource: ${url}\n\n`));
+    check(`${name}: carries the page's text, not its markup`, md.length > 500 && !/<[a-z][^>]*>/i.test(md), `${md.length} chars`);
+    check(`llms.txt lists ${file} and ${name}`, llms.includes(`(${url})`) && llms.includes(`(${url.replace(/[^/]*$/, '')}${name})`));
   }
 } finally {
   rmSync(site, { recursive: true, force: true });
@@ -102,6 +114,8 @@ check('home JSON-LD names the game the answer names', answer.includes(game.name)
 for (const sentence of game.description.split(/(?<=\.) /)) {
   check(`home JSON-LD sentence is in the answer: "${sentence.slice(0, 40)}..."`, answer.includes(sentence));
 }
+check('the home twin is the no-script answer, not the loader',
+  twins.get('index.md').includes(game.description.split('. ')[0]) && !twins.get('index.md').includes('INITIALIZING'));
 const landingGame = jsonLd(readFileSync(join(root, 'landing.html'), 'utf8'))[0];
 check('home and landing describe one game', game['@id'] === landingGame['@id'] && game.url === landingGame.url);
 

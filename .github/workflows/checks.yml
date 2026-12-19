@@ -488,7 +488,8 @@ jobs:
       # copy, and og.png's size and hash (scripts/og-check.js).
       - run: npm run og:check
       # What search and answer engines read besides the game: the sitemap's
-      # dates, each page's JSON-LD (scripts/discovery-selftest.js).
+      # dates, each page's JSON-LD, its Markdown twin and llms.txt
+      # (scripts/discovery-selftest.js).
       - run: npm run discovery:selftest
       - run: npm run dump:selftest
       # The flight controller bench, src/ui/fc.js: rows, closures, DOM strips
