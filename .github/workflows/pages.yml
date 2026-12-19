@@ -71,3 +71,8 @@ jobs:
           path: /tmp/site
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Once the origin serves this deploy, tell IndexNow the sitemap's
+      # pages may have changed (scripts/indexnow.js). Its key file is the
+      # 32-hex .txt at the root, public by design.
+      - name: Tell IndexNow
+        run: node scripts/indexnow.js https://paraguayandronecombatsimulator.com "${GITHUB_SHA::12}"

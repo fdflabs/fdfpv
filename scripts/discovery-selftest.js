@@ -32,6 +32,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sitemapPages, shownDate, stampDates, withDateModified } from './site-dates.js';
 import { twinName, writeTwins } from './md-twins.js';
+import { request } from './indexnow.js';
 
 const root = resolve(fileURLToPath(import.meta.url), '../..');
 const COMMIT_DATE = '2001-02-03';
@@ -118,6 +119,12 @@ check('the home twin is the no-script answer, not the loader',
   twins.get('index.md').includes(game.description.split('. ')[0]) && !twins.get('index.md').includes('INITIALIZING'));
 const landingGame = jsonLd(readFileSync(join(root, 'landing.html'), 'utf8'))[0];
 check('home and landing describe one game', game['@id'] === landingGame['@id'] && game.url === landingGame.url);
+
+/* IndexNow: one key file holding its own key, and the sitemap's pages. */
+let ping = null;
+check('the IndexNow key file holds its key', !throws(() => { ping = request(); }));
+check('IndexNow is sent the sitemap\'s pages', ping && ping.urlList.join(' ') === pages.map((p) => p.url).join(' '));
+check('IndexNow is told where the key is', ping && ping.keyLocation === `https://${ping.host}/${ping.key}.txt`);
 
 console.log(`discovery-selftest: ${failures ? 'FAIL' : 'PASS'}`);
 process.exit(failures ? 1 : 0);
